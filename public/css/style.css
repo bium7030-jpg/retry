@@ -1,0 +1,303 @@
+/* public/css/style.css */
+
+/* 1. 디자인 시스템 토큰 및 변수 */
+:root {
+    --primary-color: #2563eb;
+    --primary-hover: #1d4ed8;
+    --danger-color: #dc2626;
+    --danger-hover: #b91c1c;
+    --bg-color: #f8fafc;
+    --card-bg: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    
+    /* 평가 등급별 색상 */
+    --color-none: #94a3b8;
+    --color-normal: #3b82f6;
+    --color-good: #10b981;
+    --color-best: #8b5cf6;
+
+    --radius: 16px;
+    --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+}
+
+/* 2. 기본 리셋 및 전역 스타일 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 16px;
+}
+
+/* 3. 레이아웃 컨테이너 (모바일 320px ~ 데스크톱 대응) */
+.app-container {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* 4. 헤더 */
+.header {
+    text-align: center;
+    padding: 12px 0 4px 0;
+}
+
+.title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+/* 5. 메인 컨텐츠 영역 */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* 측정 상태 배지 */
+.status-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+.status-badge {
+    padding: 6px 16px;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.status-idle {
+    background-color: #e2e8f0;
+    color: #475569;
+}
+
+.status-active {
+    background-color: #dbeafe;
+    color: #1e40af;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+/* 누적 거릴 카드 */
+.distance-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 24px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+}
+
+.card-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.distance-value-container {
+    margin: 12px 0 4px 0;
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 4px;
+}
+
+.distance-number {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--primary-color);
+    line-height: 1;
+}
+
+.distance-unit {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.distance-meters-sub {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+/* 평가 카드 */
+.evaluation-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+}
+
+.eval-badge {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #ffffff;
+    transition: all 0.3s ease;
+}
+
+.eval-none { background-color: var(--color-none); }
+.eval-normal { background-color: var(--color-normal); }
+.eval-good { background-color: var(--color-good); }
+.eval-best { background-color: var(--color-best); }
+
+/* 버튼 영역 */
+.action-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.btn {
+    padding: 16px 20px;
+    border-radius: var(--radius);
+    font-size: 1.1rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow);
+}
+
+.btn-start {
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
+
+.btn-start:hover:not(:disabled) {
+    background-color: var(--primary-hover);
+}
+
+.btn-stop {
+    background-color: var(--danger-color);
+    color: #ffffff;
+}
+
+.btn-stop:hover:not(:disabled) {
+    background-color: var(--danger-hover);
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* 평가 기준 가이드 카드 */
+.guide-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+}
+
+.guide-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--text-main);
+}
+
+.guide-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.guide-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background-color: #f1f5f9;
+}
+
+.guide-target {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.guide-eval {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.badge-normal { background-color: var(--color-normal); }
+.badge-good { background-color: var(--color-good); }
+.badge-best { background-color: var(--color-best); }
+
+.guide-note {
+    margin-top: 12px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* 메시지 상자 */
+.message-box {
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.4;
+}
+
+.msg-error {
+    background-color: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+.msg-info {
+    background-color: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+/* 푸터 */
+.footer {
+    text-align: center;
+    padding: 16px 0;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}

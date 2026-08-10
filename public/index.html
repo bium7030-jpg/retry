@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>걷기운동량표시 프로그램</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 헤더 영역 -->
+        <header class="header">
+            <h1 class="title">🚶 걷기 운동량 표시</h1>
+            <p class="subtitle">실시간 위치정보를 기반으로 걷기 운동량을 측정하고 평가합니다.</p>
+        </header>
+
+        <!-- 메인 정보 카드 -->
+        <main class="main-content">
+            <!-- 측정 상태 배지 -->
+            <div class="status-wrapper">
+                <span id="trackingStatus" class="status-badge status-idle">측정 대기</span>
+            </div>
+
+            <!-- 핵심 우선순위 1: 현재 누적 거리 -->
+            <section class="distance-card" aria-labelledby="distanceLabel">
+                <span id="distanceLabel" class="card-label">누적 이동 거리</span>
+                <div class="distance-value-container">
+                    <span id="distanceKm" class="distance-number">0.00</span>
+                    <span class="distance-unit">km</span>
+                </div>
+                <div class="distance-meters-sub">
+                    (<span id="distanceMeters">0</span> m)
+                </div>
+            </section>
+
+            <!-- 핵심 우선순위 2: 현재 평가 -->
+            <section class="evaluation-card" aria-labelledby="evalLabel">
+                <span id="evalLabel" class="card-label">현재 운동량 평가</span>
+                <div id="evalBadge" class="eval-badge eval-none">
+                    기준 미달
+                </div>
+            </section>
+
+            <!-- 핵심 우선순위 3: 측정 시작/중지 버튼 -->
+            <section class="action-buttons">
+                <button id="btnStart" class="btn btn-start" type="button">
+                    ▶ 측정 시작
+                </button>
+                <button id="btnStop" class="btn btn-stop" type="button" disabled>
+                    ■ 측정 중지
+                </button>
+            </section>
+
+            <!-- 핵심 우선순위 4: 10/20/30km 단계 정보 -->
+            <section class="guide-card">
+                <h2 class="guide-title">📊 운동량 평가 기준</h2>
+                <ul class="guide-list">
+                    <li class="guide-item" id="guideLevel1">
+                        <span class="guide-target">10km 이상</span>
+                        <span class="guide-eval badge-normal">보통</span>
+                    </li>
+                    <li class="guide-item" id="guideLevel2">
+                        <span class="guide-target">20km 이상</span>
+                        <span class="guide-eval badge-good">우수</span>
+                    </li>
+                    <li class="guide-item" id="guideLevel3">
+                        <span class="guide-target">30km 이상</span>
+                        <span class="guide-eval badge-best">최우수</span>
+                    </li>
+                </ul>
+                <p class="guide-note">* 10km 미만은 평가 기준에 도달하지 않은 상태(기준 미달)로 표시됩니다.</p>
+            </section>
+
+            <!-- 핵심 우선순위 5: 상태/오류 메시지 -->
+            <div id="messageBox" class="message-box" style="display: none;" role="alert"></div>
+        </main>
+
+        <!-- 푸터 영역 -->
+        <footer class="footer">
+            <p>&copy; 2026 걷기운동량표시 프로그램. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- 스크립트 연결 -->
+    <script src="js/app.js"></script>
+</body>
+</html>
